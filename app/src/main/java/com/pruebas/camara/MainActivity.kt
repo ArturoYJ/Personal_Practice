@@ -45,7 +45,6 @@ class MainActivity : ComponentActivity() {
         setContent {
             CamaraTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    // Pasamos el padding al contenido principal
                     MainCaptureScreen(modifier = Modifier.padding(innerPadding))
                 }
             }
@@ -55,13 +54,11 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun MainCaptureScreen(modifier: Modifier = Modifier) {
-    // Estado renombrado y organizado
     var photoBitmap by remember { mutableStateOf<Bitmap?>(null) }
     var isDialogVisible by remember { mutableStateOf(false) }
 
     val context = LocalContext.current
 
-    // Configuración del contrato de actividad (Misma lógica, estructura más limpia)
     val takePictureLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult()
     ) { result ->
@@ -74,7 +71,6 @@ fun MainCaptureScreen(modifier: Modifier = Modifier) {
         }
     }
 
-    // Función auxiliar para lanzar el intent (limpia el código UI)
     fun launchCamera() {
         val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
         if (intent.resolveActivity(context.packageManager) != null) {
@@ -82,7 +78,6 @@ fun MainCaptureScreen(modifier: Modifier = Modifier) {
         }
     }
 
-    // Estructura de UI modularizada
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -123,10 +118,6 @@ fun MainCaptureScreen(modifier: Modifier = Modifier) {
     }
 }
 
-// ----------------------------------------------------------------
-// Componentes UI Extraídos (Para cambiar la estructura visual del código)
-// ----------------------------------------------------------------
-
 @Composable
 private fun HeaderContent() {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -151,7 +142,7 @@ private fun PhotoDisplayArea(bitmap: Bitmap, onImageClick: () -> Unit) {
         Card(
             modifier = Modifier
                 .fillMaxWidth()
-                .weight(1f) // Ocupa el espacio disponible de forma flexible
+                .weight(1f)
                 .clickable(onClick = onImageClick),
             elevation = CardDefaults.cardElevation(defaultElevation = 12.dp),
             shape = RoundedCornerShape(24.dp),
