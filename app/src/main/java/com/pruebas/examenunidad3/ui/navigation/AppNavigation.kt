@@ -21,22 +21,19 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.pruebas.examenunidad3.ui.screens.details.DetailsScreen
-import com.pruebas.examenunidad3.ui.screens.favorites.FavoritesScreen
 import com.pruebas.examenunidad3.ui.screens.home.HomeScreen
+import com.pruebas.examenunidad3.ui.screens.favorites.FavoritesScreen
 
 @Composable
 fun AppNavigation() {
     val navController = rememberNavController()
 
-    // Estructura básica con barra de navegación inferior (Bottom Bar)
-    // Esto cumple con la diferenciación visual y de navegación respecto a tu compañero.
     Scaffold(
         bottomBar = {
             NavigationBar {
                 val navBackStackEntry by navController.currentBackStackEntryAsState()
                 val currentDestination = navBackStackEntry?.destination
 
-                // Botón Home
                 NavigationBarItem(
                     icon = { Icon(Icons.Default.Home, contentDescription = "Inicio") },
                     label = { Text("Inicio") },
@@ -50,7 +47,6 @@ fun AppNavigation() {
                     }
                 )
 
-                // Botón Favoritos
                 NavigationBarItem(
                     icon = { Icon(Icons.Default.Favorite, contentDescription = "Favoritos") },
                     label = { Text("Favoritos") },
@@ -66,14 +62,11 @@ fun AppNavigation() {
             }
         }
     ) { innerPadding ->
-        // Contenedor de navegación (NavHost)
         NavHost(
             navController = navController,
             startDestination = "home",
             modifier = Modifier.padding(innerPadding)
         ) {
-
-            // 1. Pantalla Principal (Home)
             composable("home") {
                 HomeScreen(
                     onNavigateToDetail = { pokemonId ->
@@ -81,8 +74,6 @@ fun AppNavigation() {
                     }
                 )
             }
-
-            // 2. Pantalla de Favoritos
             composable("favorites") {
                 FavoritesScreen(
                     onNavigateToDetail = { pokemonId ->
@@ -90,14 +81,11 @@ fun AppNavigation() {
                     }
                 )
             }
-
-            // 3. Pantalla de Detalles (Conectada Completamente)
             composable(
                 route = "details/{pokemonId}",
                 arguments = listOf(navArgument("pokemonId") { type = NavType.IntType })
             ) { backStackEntry ->
                 val id = backStackEntry.arguments?.getInt("pokemonId") ?: 0
-
                 DetailsScreen(
                     pokemonId = id,
                     onBack = { navController.popBackStack() }

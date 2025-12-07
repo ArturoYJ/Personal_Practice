@@ -24,7 +24,6 @@ fun HomeScreen(
 
     Scaffold(
         topBar = {
-            // Buscador integrado en la barra superior (Más limpio que una pantalla aparte)
             OutlinedTextField(
                 value = searchText,
                 onValueChange = viewModel::onSearchTextChange,
@@ -37,21 +36,20 @@ fun HomeScreen(
             )
         }
     ) { padding ->
-        // LA GRILLA (Diferencia clave con tu compañero)
         LazyVerticalGrid(
-            columns = GridCells.Fixed(2), // 2 Columnas
+            columns = GridCells.Fixed(2),
             contentPadding = PaddingValues(8.dp),
             modifier = Modifier.padding(padding)
         ) {
+            // Si te faltaba el import de arriba, esto salía en rojo
             items(pokemonList) { pokemon ->
                 PokemonGridItem(
                     pokemon = pokemon,
                     onClick = { onNavigateToDetail(pokemon.id) },
                     onIconClick = { viewModel.toggleFavorite(pokemon) },
-                    isFavoriteScreen = false // Muestra Corazón
+                    isFavoriteScreen = false
                 )
             }
         }
     }
-} {
 }

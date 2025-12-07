@@ -17,7 +17,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import coil.compose.AsyncImage
-import kotlin.text.get
+// --- ESTA IMPORTACIÓN ES CRÍTICA ---
+import com.pruebas.examenunidad3.ui.theme.getPokemonTypeColor
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -36,7 +37,7 @@ fun DetailsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("") }, // Título vacío para estética limpia
+                title = { Text("") },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Volver", tint = Color.White)
@@ -45,7 +46,7 @@ fun DetailsScreen(
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
             )
         },
-        containerColor = Color.White // Fondo base
+        containerColor = Color.White
     ) { padding ->
         Box(modifier = Modifier.fillMaxSize()) {
             when (val currentState = state) {
@@ -58,6 +59,8 @@ fun DetailsScreen(
                 is DetailUiState.Success -> {
                     val pokemon = currentState.pokemon
                     val primaryType = pokemon.types.firstOrNull() ?: "normal"
+
+                    // Si esta línea te marca error, asegúrate de haber importado getPokemonTypeColor arriba
                     val typeColor = getPokemonTypeColor(primaryType)
 
                     // 1. FONDO DE COLOR (Mitad superior)
@@ -72,14 +75,14 @@ fun DetailsScreen(
                     Column(
                         modifier = Modifier
                             .fillMaxSize()
-                            .padding(top = 220.dp) // Empieza abajo para superponerse
+                            .padding(top = 220.dp)
                             .padding(padding)
                     ) {
                         // Imagen Superpuesta
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .offset(y = (-130).dp), // Subimos la imagen
+                                .offset(y = (-130).dp),
                             contentAlignment = Alignment.Center
                         ) {
                             AsyncImage(
@@ -93,7 +96,7 @@ fun DetailsScreen(
                         Column(
                             modifier = Modifier
                                 .fillMaxSize()
-                                .offset(y = (-80).dp) // Subimos el contenido
+                                .offset(y = (-80).dp)
                                 .background(Color.White, shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp))
                                 .padding(24.dp)
                                 .verticalScroll(rememberScrollState())
@@ -140,7 +143,7 @@ fun DetailsScreen(
                             Text("Estadísticas Base", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                             Spacer(modifier = Modifier.height(16.dp))
 
-                            // Barras de Progreso (La gran diferencia con tu compañero)
+                            // Barras de Progreso
                             StatBar("HP", pokemon.stats["hp"] ?: 0, typeColor)
                             StatBar("ATK", pokemon.stats["attack"] ?: 0, typeColor)
                             StatBar("DEF", pokemon.stats["defense"] ?: 0, typeColor)
@@ -162,7 +165,7 @@ fun StatBar(label: String, value: Int, color: Color) {
         Text(text = label, fontWeight = FontWeight.Bold, modifier = Modifier.width(50.dp), color = Color.Gray)
         Text(text = String.format("%03d", value), modifier = Modifier.width(40.dp), fontWeight = FontWeight.Bold)
         LinearProgressIndicator(
-            progress = { value / 150f }, // Normalizado (max stat suele ser ~150)
+            progress = { value / 150f },
             modifier = Modifier.weight(1f).height(10.dp).padding(start = 8.dp),
             color = color,
             trackColor = color.copy(alpha = 0.2f),

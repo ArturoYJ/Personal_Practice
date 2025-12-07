@@ -3,7 +3,6 @@ package com.pruebas.examenunidad3.ui.screens.favorites
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.*
@@ -16,7 +15,7 @@ import com.pruebas.examenunidad3.ui.components.PokemonGridItem
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun FavoritesScreen(
+fun FavoritesScreen( // Cambiado a Plural para evitar confusión
     onNavigateToDetail: (Int) -> Unit,
     viewModel: FavoritesViewModel = hiltViewModel()
 ) {
@@ -44,12 +43,13 @@ fun FavoritesScreen(
                 contentPadding = PaddingValues(8.dp),
                 modifier = Modifier.padding(padding)
             ) {
-                LazyGridScope.items(favorites) { pokemon ->
+                // Esto funcionará ahora gracias al import manual de arriba
+                items(favorites) { pokemon ->
                     PokemonGridItem(
                         pokemon = pokemon,
                         onClick = { onNavigateToDetail(pokemon.id) },
-                        onIconClick = { viewModel.deleteFavorite(pokemon) }, // Borrar
-                        isFavoriteScreen = true // Activa modo "Icono Basura"
+                        onIconClick = { viewModel.deleteFavorite(pokemon) },
+                        isFavoriteScreen = true
                     )
                 }
             }

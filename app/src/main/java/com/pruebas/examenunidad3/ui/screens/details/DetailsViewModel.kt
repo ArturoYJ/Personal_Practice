@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import androidx.compose.foundation.lazy.grid.items
 
 @HiltViewModel
 class DetailsViewModel @Inject constructor(
@@ -31,7 +32,6 @@ class DetailsViewModel @Inject constructor(
     }
 }
 
-// Un estado sellado simple para manejar la UI
 sealed class DetailUiState {
     object Loading : DetailUiState()
     data class Success(val pokemon: PokemonDetail) : DetailUiState()
