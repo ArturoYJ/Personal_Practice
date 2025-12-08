@@ -21,7 +21,7 @@ object DatabaseModule {
         return Room.databaseBuilder(
             context,
             AppDatabase::class.java,
-            "poke_database" // Nombre diferente al de tu compañero
+            "poke_database"
         ).build()
     }
 

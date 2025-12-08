@@ -16,7 +16,6 @@ class PokemonRepository @Inject constructor(
     private val api: PokeApiService,
     private val dao: PokemonDao
 ) {
-    // 1. Obtener lista desde la API (Internet)
     suspend fun getPokemonList(limit: Int, offset: Int): List<Pokemon> {
         val response = api.getPokemonList(limit, offset)
         return response.results.map { dto ->
@@ -27,14 +26,12 @@ class PokemonRepository @Inject constructor(
         }
     }
 
-    // 2. Obtener SOLO los favoritos (Base de Datos Local)
     fun getFavoritePokemon(): Flow<List<Pokemon>> {
         return dao.getAllFavorites().map { entities ->
             entities.map { it.toDomain() }
         }
     }
 
-    // 3. Guardar/Eliminar favorito
     suspend fun toggleFavorite(pokemon: Pokemon) {
         val exists = dao.isPokemonFavorite(pokemon.id)
         if (exists) {

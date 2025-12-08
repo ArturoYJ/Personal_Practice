@@ -25,16 +25,17 @@ fun PokemonGridItem(
     pokemon: Pokemon,
     onClick: () -> Unit,
     onIconClick: () -> Unit,
-    isFavoriteScreen: Boolean = false // Para saber si mostramos corazón o basura
+    isFavoriteScreen: Boolean = false
 ) {
     Card(
         modifier = Modifier
             .padding(8.dp)
             .fillMaxWidth()
-            .aspectRatio(0.8f) // Hace que sea un poco más alta que ancha (rectangular vertical)
+            .aspectRatio(0.8f)
             .clickable { onClick() },
         elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFFF5F5F5)) // Gris muy claro
+        colors = CardDefaults.cardColors(containerColor = Color(0xFFF5F5F5))
+
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
             Column(
@@ -44,7 +45,6 @@ fun PokemonGridItem(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {
-                // IMAGEN GRANDE (Tu compañero apenas usa imágenes)
                 AsyncImage(
                     model = pokemon.imageUrl,
                     contentDescription = pokemon.name,
@@ -64,22 +64,19 @@ fun PokemonGridItem(
                 )
             }
 
-            // BOTÓN DE ACCIÓN (Corazón o Basura según pantalla)
             IconButton(
                 onClick = onIconClick,
                 modifier = Modifier
-                    .align(Alignment.TopEnd) // Esquina superior derecha
+                    .align(Alignment.TopEnd)
                     .background(Color.White.copy(alpha = 0.7f), shape = RoundedCornerShape(50))
             ) {
                 if (isFavoriteScreen) {
-                    // Requisito Pizarrón: Icono Basura en Favoritos
                     Icon(
                         imageVector = Icons.Default.Delete,
                         contentDescription = "Borrar",
                         tint = Color.Red
                     )
                 } else {
-                    // Requisito Pizarrón: Icono Corazón en Home
                     Icon(
                         imageVector = if (pokemon.isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
                         contentDescription = "Favorito",

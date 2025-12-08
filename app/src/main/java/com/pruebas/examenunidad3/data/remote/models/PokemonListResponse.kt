@@ -1,7 +1,5 @@
 package com.pruebas.examenunidad3.data.remote.models
 
-import com.google.gson.annotations.SerializedName
-
 data class PokemonListResponse(
     val count: Int,
     val next: String?,

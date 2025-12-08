@@ -17,7 +17,6 @@ class FavoritesViewModel @Inject constructor(
     private val repository: PokemonRepository
 ) : ViewModel() {
 
-    // Estado de la UI: Una lista de Pokémon
     private val _favorites = MutableStateFlow<List<Pokemon>>(emptyList())
     val favorites: StateFlow<List<Pokemon>> = _favorites.asStateFlow()
 
@@ -33,11 +32,9 @@ class FavoritesViewModel @Inject constructor(
         }
     }
 
-    // Esta función la llamarás cuando le den click al icono de BASURA
     fun deleteFavorite(pokemon: Pokemon) {
         viewModelScope.launch {
             repository.removeFavorite(pokemon.id)
-            // La lista se actualiza sola gracias al Flow del repositorio
         }
     }
 }

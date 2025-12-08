@@ -9,8 +9,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-import androidx.compose.foundation.lazy.grid.items
-
 @HiltViewModel
 class DetailsViewModel @Inject constructor(
     private val repository: PokemonRepository

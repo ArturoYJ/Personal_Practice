@@ -41,7 +41,6 @@ fun HomeScreen(
             contentPadding = PaddingValues(8.dp),
             modifier = Modifier.padding(padding)
         ) {
-            // Si te faltaba el import de arriba, esto salía en rojo
             items(pokemonList) { pokemon ->
                 PokemonGridItem(
                     pokemon = pokemon,

@@ -18,11 +18,9 @@ class HomeViewModel @Inject constructor(
     private val _pokemonList = MutableStateFlow<List<Pokemon>>(emptyList())
     val pokemonList: StateFlow<List<Pokemon>> = _pokemonList
 
-    // Para el buscador
     private val _searchText = MutableStateFlow("")
     val searchText: StateFlow<String> = _searchText
 
-    // Lista filtrada que ve la UI
     private val _filteredList = MutableStateFlow<List<Pokemon>>(emptyList())
     val filteredList: StateFlow<List<Pokemon>> = _filteredList
 
@@ -33,12 +31,10 @@ class HomeViewModel @Inject constructor(
     fun loadPokemon() {
         viewModelScope.launch {
             try {
-                // Traemos 50 para que se vea bien la grilla
                 val list = repository.getPokemonList(limit = 50, offset = 0)
                 _pokemonList.value = list
                 _filteredList.value = list
             } catch (e: Exception) {
-                // Manejar error
             }
         }
     }
@@ -57,12 +53,10 @@ class HomeViewModel @Inject constructor(
     fun toggleFavorite(pokemon: Pokemon) {
         viewModelScope.launch {
             repository.toggleFavorite(pokemon)
-            // Actualizamos la UI localmente para ver el cambio inmediato del corazón
             val updatedList = _pokemonList.value.map {
                 if (it.id == pokemon.id) it.copy(isFavorite = !it.isFavorite) else it
             }
             _pokemonList.value = updatedList
-            // Re-aplicar filtro si hay búsqueda
             onSearchTextChange(_searchText.value)
         }
     }

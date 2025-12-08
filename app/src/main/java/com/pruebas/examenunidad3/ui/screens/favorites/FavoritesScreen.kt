@@ -15,7 +15,7 @@ import com.pruebas.examenunidad3.ui.components.PokemonGridItem
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun FavoritesScreen( // Cambiado a Plural para evitar confusión
+fun FavoritesScreen(
     onNavigateToDetail: (Int) -> Unit,
     viewModel: FavoritesViewModel = hiltViewModel()
 ) {
@@ -43,7 +43,6 @@ fun FavoritesScreen( // Cambiado a Plural para evitar confusión
                 contentPadding = PaddingValues(8.dp),
                 modifier = Modifier.padding(padding)
             ) {
-                // Esto funcionará ahora gracias al import manual de arriba
                 items(favorites) { pokemon ->
                     PokemonGridItem(
                         pokemon = pokemon,

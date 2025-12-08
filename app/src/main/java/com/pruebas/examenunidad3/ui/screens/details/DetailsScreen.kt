@@ -6,7 +6,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -17,7 +17,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import coil.compose.AsyncImage
-// --- ESTA IMPORTACIÓN ES CRÍTICA ---
 import com.pruebas.examenunidad3.ui.theme.getPokemonTypeColor
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -27,7 +26,6 @@ fun DetailsScreen(
     onBack: () -> Unit,
     viewModel: DetailsViewModel = hiltViewModel()
 ) {
-    // Cargar datos al entrar
     LaunchedEffect(pokemonId) {
         viewModel.loadPokemonDetails(pokemonId)
     }
@@ -40,7 +38,11 @@ fun DetailsScreen(
                 title = { Text("") },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Volver", tint = Color.White)
+                        Icon(
+                            imageVector = Icons.Default.ArrowBack,
+                            contentDescription = "Volver",
+                            tint = Color.White
+                        )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
@@ -59,11 +61,8 @@ fun DetailsScreen(
                 is DetailUiState.Success -> {
                     val pokemon = currentState.pokemon
                     val primaryType = pokemon.types.firstOrNull() ?: "normal"
-
-                    // Si esta línea te marca error, asegúrate de haber importado getPokemonTypeColor arriba
                     val typeColor = getPokemonTypeColor(primaryType)
 
-                    // 1. FONDO DE COLOR (Mitad superior)
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -71,14 +70,12 @@ fun DetailsScreen(
                             .background(typeColor)
                     )
 
-                    // 2. CONTENIDO (Mitad inferior en hoja blanca)
                     Column(
                         modifier = Modifier
                             .fillMaxSize()
                             .padding(top = 220.dp)
                             .padding(padding)
                     ) {
-                        // Imagen Superpuesta
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -92,7 +89,6 @@ fun DetailsScreen(
                             )
                         }
 
-                        // Datos en Tarjeta Blanca
                         Column(
                             modifier = Modifier
                                 .fillMaxSize()
@@ -101,7 +97,6 @@ fun DetailsScreen(
                                 .padding(24.dp)
                                 .verticalScroll(rememberScrollState())
                         ) {
-                            // Nombre y Tipos
                             Text(
                                 text = pokemon.name.uppercase(),
                                 style = MaterialTheme.typography.headlineLarge,
@@ -124,7 +119,6 @@ fun DetailsScreen(
                                 }
                             }
 
-                            // Medidas
                             Row(
                                 modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp),
                                 horizontalArrangement = Arrangement.SpaceEvenly
@@ -143,7 +137,6 @@ fun DetailsScreen(
                             Text("Estadísticas Base", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                             Spacer(modifier = Modifier.height(16.dp))
 
-                            // Barras de Progreso
                             StatBar("HP", pokemon.stats["hp"] ?: 0, typeColor)
                             StatBar("ATK", pokemon.stats["attack"] ?: 0, typeColor)
                             StatBar("DEF", pokemon.stats["defense"] ?: 0, typeColor)
@@ -165,7 +158,7 @@ fun StatBar(label: String, value: Int, color: Color) {
         Text(text = label, fontWeight = FontWeight.Bold, modifier = Modifier.width(50.dp), color = Color.Gray)
         Text(text = String.format("%03d", value), modifier = Modifier.width(40.dp), fontWeight = FontWeight.Bold)
         LinearProgressIndicator(
-            progress = { value / 150f },
+            progress = value / 150f,
             modifier = Modifier.weight(1f).height(10.dp).padding(start = 8.dp),
             color = color,
             trackColor = color.copy(alpha = 0.2f),
